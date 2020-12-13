@@ -45,4 +45,8 @@ If you are more comfortable with pure python, you can also clone our repo and fo
 # Parameter Tuning
 1. To change the size of anchors, modify ```anchor_list``` in ```train.py```. Currently we are using 9 anchors with size [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [2, 3], [3, 2], [3, 5], [5, 3].
 
-2. fdfs
+2. To adjust the threshold for positive anchors, change ```thresh=0.7``` in the ```DetectionInference``` function
+
+3. To adjust nms threshold for overlapping bounding boxes, change ```nms_thresh=0.3``` in the ```DetectionInference``` function
+
+4. To use a pretrained backbone model, navigate to the ```FeatureExtractor``` function in ```models.py``` and change the backbone model accordingly.
