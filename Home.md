@@ -17,10 +17,25 @@ num_epochs = 50
 lr = 5e-3
 frcnn_detector = TwoStageDetector()
 DetectionSolver(frcnn_detector, train_loader, learning_rate=lr, num_epochs=num_epochs)
+model_save_name = 'frcnn_detector.pt'
+path = F"/content/gdrive/My Drive/{model_save_name}" 
+torch.save(frcnn_detector.state_dict(), path)
 ```
-To test
-
-
+To do the inference, run the following cell:
+```
+frcnn_detector = TwoStageDetector()
+model_save_name = 'frcnn_detector.pt'
+path = F"/content/gdrive/My Drive/{model_save_name}"
+frcnn_detector.load_state_dict(torch.load(path))
+DetectionInference(frcnn_detector, small_train_loader, small_dataset, idx_to_class, thresh=0.9)
+```
+Finally, to test the accuracy, run the following cell
+```
+!rm -r mAP/input/*
+DetectionInference(frcnn_detector, train_loader, train_dataset, idx_to_class, output_dir='mAP/input', thresh=0.8, nms_thresh=0.3) 
+!cd mAP && python main.py
+```
+## Use python files
 If you are more comfortable with pure python, you can also clone our repo and follow the directions below to train your model:
 1. run ```wget http://host.robots.ox.ac.uk/pascal/VOC/voc2007/VOCtrainval_06-Nov-2007.tar``` to get the train and validation dataset
 2. run ```wget http://host.robots.ox.ac.uk/pascal/VOC/voc2007/VOCtest_06-Nov-2007.tar``` to get the test dataset
@@ -28,4 +43,6 @@ If you are more comfortable with pure python, you can also clone our repo and fo
 4. run ```python3 train.py``` to train the model
 
 # Parameter Tuning
-To change the size of anchors, modify ```anchor_list``` in ```train.py```. Currently we are using 9 anchors with size 
+1. To change the size of anchors, modify ```anchor_list``` in ```train.py```. Currently we are using 9 anchors with size [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [2, 3], [3, 2], [3, 5], [5, 3].
+
+2. fdfs
